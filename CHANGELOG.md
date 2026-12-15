@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.3 (15 Dec 2026)
+
+- Clearer title in ReaPack.
+
 ## 0.15.2 (15 Dec 2026)
 
 - Shift+drag scrolls the waveform view by hand, like middle-drag and Opt/Alt+drag, in the ruler and the waveforms.

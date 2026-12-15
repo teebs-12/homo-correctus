@@ -1,9 +1,9 @@
--- @description Homo Correctus: free vocal alignment for REAPER: line up doubles and backing vocals to a guide, keeping them human
--- @version 0.15.2
+-- @description Homo Correctus: align vocal takes: line up doubles, backing vocals and harmonies to a guide vocal, gently and humanized, without stretch markers
+-- @version 0.15.3
 -- @author teebs-12
 -- @link https://github.com/teebs-12/homo-correctus
 -- @changelog
---   Shift+drag scrolls the waveform view by hand, like middle-drag and Opt/Alt+drag, in the ruler and the waveforms.
+--   Clearer title in ReaPack.
 -- @about
 --   Homo (Latin): human. Homo- (Greek): same.
 --   Free vocal alignment for REAPER, an alternative to paid tools such as VocAlign and Revoice Pro. It lines up
