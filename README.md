@@ -3,7 +3,7 @@
 **ho·mo** *(Latin)*: human.
 **ho·mo-** *(Greek)*: same.
 
-**Free vocal alignment for REAPER: line up doubles, backing vocals and harmonies to a guide vocal, and keep them human.**
+**REAPER script: align vocal takes. Line up doubles, backing vocals and harmonies to a guide vocal, and keep them human.**
 
 Free and open source (MIT licence). An alternative to paid vocal alignment tools such as VocAlign and Revoice Pro, made for REAPER.
 
