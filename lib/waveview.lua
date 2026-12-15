@@ -162,6 +162,12 @@ local function select_mark(view, m, lo, hi)
   end
 end
 
+-- Does this press scroll the view by hand? Middle-drag, Opt+drag (Alt) or Shift+drag, as in Throw Editor
+-- (lib/wave.lua is_hand), so both scripts scroll the same way.
+function M.is_hand(ImGui, middle_down, mods)
+  return middle_down or (mods & (ImGui.Mod_Alt | ImGui.Mod_Shift)) ~= 0
+end
+
 -- A button that is lit (col) while on.
 local function toggle(ctx, ImGui, label, on, col, w)
   if on then
@@ -405,7 +411,7 @@ function M.draw(ctx, ImGui, view, lanes, spots, lane_h)
       "Ruler: click = move the edit cursor (seeks while playing); drag = time selection and loop.\n" ..
       "Waveforms: click = move the edit cursor; drag = time selection and loop (then use Spot fix below).\n" ..
       "Double-click a red place (Show 20 ms+) = select it.\n" ..
-      "Middle-drag or Alt+drag = scroll (hand).  The wheel zooms and scrolls as in REAPER's arrange view;\n" ..
+      "Middle-drag, " .. (M.IS_MAC and "Opt" or "Alt") .. "+drag or Shift+drag = scroll (hand), in the ruler and the waveforms.\nThe wheel zooms and scrolls as in REAPER's arrange view;\n" ..
       (M.IS_MAC and "Cmd" or "Ctrl") .. "+wheel = waveform height.\n" ..
       "Space and Return do what they do in REAPER (play / stop, play / pause).\n" ..
       "Solo = hear the guide and the ticked tracks on their own (click again, or close the window, for your solos back).\n" ..
@@ -439,8 +445,7 @@ function M.draw(ctx, ImGui, view, lanes, spots, lane_h)
   local in_ruler = my < y0 + M.RULER_H
 
   if ImGui.IsItemActivated(ctx) then
-    local alt = (ImGui.GetKeyMods(ctx) & ImGui.Mod_Alt) ~= 0
-    local hand = ImGui.IsMouseDown(ctx, ImGui.MouseButton_Middle) or alt
+    local hand = M.is_hand(ImGui, ImGui.IsMouseDown(ctx, ImGui.MouseButton_Middle), ImGui.GetKeyMods(ctx))
     view.drag = { kind = hand and "hand" or (in_ruler and "ruler" or "wave"), t0 = tm, x = mx, moved = false }
     -- double-click on a red place (Show 20 ms+): select it
     if view.show_off and not hand and not in_ruler and ImGui.IsMouseDoubleClicked(ctx, ImGui.MouseButton_Left) then

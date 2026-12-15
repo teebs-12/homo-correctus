@@ -131,6 +131,16 @@ ptr, got = {}, {}
 for _, t in ipairs({ 4, 5.2, 5.5, 6.5, 7.5, 8.5 }) do got[#got + 1] = WV.pixel_colour(t, lists, ptr, "green", cols) end
 check(table.concat(got, ",") == "green,amber,cyan,violet,cyan,red", "soft over the rest: " .. table.concat(got, ","))
 
+-- which presses scroll by hand (as Throw Editor's is_hand): middle button, Alt (Opt) or Shift
+do
+  local Im = { Mod_Alt = 1 << 14, Mod_Shift = 1 << 13, Mod_Ctrl = 1 << 12, Mod_Super = 1 << 15 }
+  check(WV.is_hand(Im, true, 0), "middle-drag scrolls")
+  check(WV.is_hand(Im, false, Im.Mod_Alt), "Alt / Opt+drag scrolls")
+  check(WV.is_hand(Im, false, Im.Mod_Shift), "Shift+drag scrolls")
+  check(not WV.is_hand(Im, false, 0), "a plain drag selects (no scroll)")
+  check(not WV.is_hand(Im, false, Im.Mod_Ctrl), "Ctrl / Cmd+drag does not scroll")
+end
+
 if fails > 0 then
   print(fails .. " failed")
   os.exit(1)
