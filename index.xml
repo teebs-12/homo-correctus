@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
-<index version="1" name="teebs-12 Homo Correctus" commit="5758e149cc2e0c25e70cab01530f63e2d6c293d5">
+<index version="1" name="teebs-12 Homo Correctus" commit="a0ca7a44907204a3b513d1c065a4a10bddac9f35">
   <category name="Audio">
-    <reapack name="HomoCorrectus.lua" type="script" desc="Homo Correctus: free vocal alignment for REAPER: line up doubles and backing vocals to a guide, keeping them human">
+    <reapack name="HomoCorrectus.lua" type="script" desc="Homo Correctus: align vocal takes: line up doubles, backing vocals and harmonies to a guide vocal, gently and humanized, without stretch markers">
       <metadata>
         <description>{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}}\f0\fs20
 Homo (Latin): human. Homo- (Greek): same. Free vocal alignment for REAPER, an alternative to paid tools such as VocAlign and Revoice Pro. It lines up double-tracked vocals, backing vocals and harmonies to a lead or guide vocal, gently by default, so the takes still sound like real performances. It is the more musical successor to Alignus Sapiens and does not use REAPER's stretch markers or any stretch algorithm: the singer's own audio is kept untouched, and timing is moved only at tiny joins (a single vibration of the voice at a time in sung notes, inside "s", "sh" and "f" sounds, or in the gaps between words). The result is a new take on the same item; the original take is never changed. Select the guide vocal track and run Homo Correctus. The track under it is ticked; tick any others, click Align and listen. Spot fixes pull a selected phrase tighter (preview, A/B, Apply or Cancel), and Soften "s" turns down harsh "s" sounds that stack up when vocals are doubled. Requires REAPER 6.20+ and ReaImGui 0.10+ (ReaPack: ReaTeam Extensions). VocAlign and Revoice Pro are trademarks of Synchro Arts; Homo Correctus is not affiliated with them.
@@ -45,6 +45,23 @@ Homo (Latin): human. Homo- (Greek): same. Free vocal alignment for REAPER, an al
         <source file="lib/waveview.lua" hash="12200427f3c129c8f4877d3e780c93a24cdb97933a0fc5c6d443052468dcd89d3859">https://github.com/teebs-12/homo-correctus/raw/5758e149cc2e0c25e70cab01530f63e2d6c293d5/lib/waveview.lua</source>
         <source file="lib/wheel.lua" hash="122063f50e5720a599f1ef490c5eef39238c7b3bc0a87b2ebc9200cb72883b5a661a">https://github.com/teebs-12/homo-correctus/raw/5758e149cc2e0c25e70cab01530f63e2d6c293d5/lib/wheel.lua</source>
         <changelog>Shift+drag scrolls the waveform view by hand, like middle-drag and Opt/Alt+drag, in the ruler and the waveforms.</changelog>
+      </version>
+      <version name="0.15.3" author="teebs-12" time="2026-12-15T11:00:29Z">
+        <source file="HomoCorrectus.lua" hash="1220ee4d2f34839f226a3847e065c50b1b3ef6ff862c16cd79d3247349604ed7c803" main="main">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/HomoCorrectus.lua</source>
+        <source file="lib/dsp.lua" hash="122097d98d5f6fa6c74819d1abd9187a23ccfec9924a723edeab0bc4697a49df0bfe">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/dsp.lua</source>
+        <source file="lib/dtw.lua" hash="122012834ee60dfca76aa62e867da387232697efa4587e521d27a513becd248a5ea9">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/dtw.lua</source>
+        <source file="lib/features.lua" hash="12209e36a5c57f47c07d3e5e408bcbda485add3a9d3c2127e19ec24b1893256e9fb2">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/features.lua</source>
+        <source file="lib/fft.lua" hash="12205630d8c743543249738c2567f50e42046aa5f25bb3efd8491c91b0c5e70936e2">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/fft.lua</source>
+        <source file="lib/hostkeys.lua" hash="12206fd07839c4401611a652147e0b1eb67b550bdda7d349290289fc82e4be1b4b9c">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/hostkeys.lua</source>
+        <source file="lib/pitch.lua" hash="1220be362d6d97ab83f224b9fe1670072d5c2250477be096c30fd0e60a7855b0a537">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/pitch.lua</source>
+        <source file="lib/render.lua" hash="12200d0bba0a4a8a4d25ff03365dfa5639634ea982f9a4012ccba744af3fe4b0c0ef">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/render.lua</source>
+        <source file="lib/session.lua" hash="122062ca6dc5b073c866d9e5bd02c913eaf7619990604f5cad3e3da59b2ef2793c0d">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/session.lua</source>
+        <source file="lib/solo.lua" hash="12203bf47c7110e762e858fd027a088f141de7a67ed564ce93269a20f66af32917dc">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/solo.lua</source>
+        <source file="lib/timemap.lua" hash="1220bf7a899bd2898cae2b52b7f6753bd847465bb79060401b0b960b9ce7b211a4e0">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/timemap.lua</source>
+        <source file="lib/wav.lua" hash="1220c676ec759921493d553f287c616e3a5cd29e11fbcf35df5a41d453bd9795f831">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/wav.lua</source>
+        <source file="lib/waveview.lua" hash="12200427f3c129c8f4877d3e780c93a24cdb97933a0fc5c6d443052468dcd89d3859">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/waveview.lua</source>
+        <source file="lib/wheel.lua" hash="122063f50e5720a599f1ef490c5eef39238c7b3bc0a87b2ebc9200cb72883b5a661a">https://github.com/teebs-12/homo-correctus/raw/a0ca7a44907204a3b513d1c065a4a10bddac9f35/lib/wheel.lua</source>
+        <changelog>Clearer title in ReaPack.</changelog>
       </version>
     </reapack>
   </category>
