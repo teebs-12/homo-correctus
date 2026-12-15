@@ -1,0 +1,8 @@
+builds/
+listening/
+.DS_Store
+*.wav
+
+# never published: conversation logs and the local notes (they name your own projects and folders)
+logs/
+STATUS.md
